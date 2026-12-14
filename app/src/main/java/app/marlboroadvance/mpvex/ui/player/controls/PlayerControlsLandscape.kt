@@ -21,6 +21,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +52,7 @@ fun TopLeftPlayerControlsLandscape(
 ) {
   val playlistModeEnabled = viewModel.hasPlaylistSupport()
   val clickEvent = LocalPlayerButtonsClickEvent.current
+  val activeCinemaTier by viewModel.activeCinemaTier.collectAsState()
 
   Row(
     modifier = Modifier.width(IntrinsicSize.Max),
@@ -139,6 +142,32 @@ fun TopLeftPlayerControlsLandscape(
             modifier = Modifier.weight(1f, fill = false),
           )
         }
+      }
+    }
+
+    Surface(
+      shape = RoundedCornerShape(50),
+      color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
+      contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onPrimaryContainer,
+      border = if (hideBackground) null else BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+      modifier = Modifier
+        .height(45.dp)
+        .clip(RoundedCornerShape(50))
+        .clickable {
+          clickEvent()
+          viewModel.cycleCinemaTier()
+        },
+    ) {
+      Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium),
+      ) {
+        Text(
+          text = activeCinemaTier?.badgeLabel() ?: "影院档位",
+          maxLines = 1,
+          style = MaterialTheme.typography.labelLarge,
+          fontFamily = FontFamily.Monospace,
+        )
       }
     }
   }

@@ -13,6 +13,8 @@ import app.marlboroadvance.mpvex.preferences.DecoderPreferences
 import app.marlboroadvance.mpvex.preferences.PlayerPreferences
 import app.marlboroadvance.mpvex.preferences.SubtitlesPreferences
 import app.marlboroadvance.mpvex.domain.anime4k.Anime4KManager
+import app.marlboroadvance.mpvex.domain.cinema.BiliCinemaProfile
+import app.marlboroadvance.mpvex.domain.cinema.CinemaTier
 import app.marlboroadvance.mpvex.domain.hdr.HdrToysManager
 import app.marlboroadvance.mpvex.ui.player.PlayerActivity.Companion.TAG
 import app.marlboroadvance.mpvex.ui.player.controls.components.panels.toColorHexString
@@ -36,6 +38,7 @@ class MPVView(
   private val anime4kManager: Anime4KManager by inject()
   private val hdrToysManager: HdrToysManager by inject()
   private val anime4kSafetyController = Anime4KSafetyController()
+  var activeCinemaTier: CinemaTier? = null
   private val framePressureTracker = FramePressureTracker()
   private var appliedShaderChain: String? = null
   private var hardwarePlusHdrShaderPaths: List<String> = emptyList()
@@ -473,10 +476,30 @@ class MPVView(
     }
   }
 
+  fun applyCinemaTier(tier: CinemaTier, applyDefaultSpeed: Boolean = false): String {
+    activeCinemaTier = tier
+    anime4kManager.initialize()
+    val shaderDir = java.io.File(context.filesDir, "shaders")
+    val fps = runCatching { MPVLib.getPropertyDouble("container-fps") ?: MPVLib.getPropertyDouble("estimated-vf-fps") ?: 30.0 }.getOrDefault(30.0)
+    val (chain, banner) = BiliCinemaProfile.applyToMpv(
+      tier = tier,
+      shaderDir = shaderDir,
+      videoFps = fps,
+      applyDefaultSpeed = applyDefaultSpeed,
+    )
+    appliedShaderChain = chain
+    return banner
+  }
+
+  fun clearCinemaTier() {
+    activeCinemaTier = null
+  }
+
   private fun applyShaderStack(
     backend: RendererBackend,
     runtime: Boolean,
   ) {
+    if (runtime && activeCinemaTier != null) return
     runCatching {
       val animeShaderPaths = anime4kShaderPaths(backend)
       val shaderChain = (animeShaderPaths + hardwarePlusHdrShaderPaths).joinToString(":")

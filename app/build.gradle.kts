@@ -16,11 +16,11 @@ android {
   defaultConfig {
     // Keep the Kotlin namespace aligned with upstream to minimize merge conflicts,
     // while using a distinct application ID so this fork can be installed alongside it.
-    applicationId = "io.github.yaodao0yaodao.mpvex"
+    applicationId = "com.moqing.mpvex.cinema"
     minSdk = 26
     targetSdk = 36
-    versionCode = 13021
-    versionName = "1.3.2-test.2"
+    versionCode = 10001
+    versionName = "1.0.0-cinema"
 
     vectorDrawables {
       useSupportLibrary = true

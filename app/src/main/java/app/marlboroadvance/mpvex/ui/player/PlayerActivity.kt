@@ -1755,6 +1755,7 @@ class PlayerActivity :
    */
   private fun handleFileLoaded() {
     player.resetAnime4KSafety()
+    viewModel.clearCinemaTier()
     val hdrType = player.currentVideoHdrType()
     player.applyHardwarePlusHdrForSource(hdrType)
     viewModel.onVideoLoaded(hdrType)
@@ -1791,6 +1792,20 @@ class PlayerActivity :
 
       // Apply track selection logic (defaults only apply when no saved state)
       trackSelector.onFileLoaded(hasState)
+
+      val detectedTier = app.marlboroadvance.mpvex.domain.cinema.BiliCinemaProfile.detectTier(
+        fileName = fileName,
+        filePath = intent.data?.path,
+      )
+      if (detectedTier != null) {
+        withContext(Dispatchers.Main) {
+          viewModel.applyCinemaTier(
+            tier = detectedTier,
+            applyDefaultSpeed = !hasState,
+            showToast = true,
+          )
+        }
+      }
 
       // Apply default zoom only if there's no saved state
       if (!hasState) {

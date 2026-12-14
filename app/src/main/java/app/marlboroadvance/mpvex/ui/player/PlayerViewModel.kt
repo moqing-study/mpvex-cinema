@@ -248,6 +248,30 @@ class PlayerViewModel(
   val areControlsLocked: StateFlow<Boolean> = _areControlsLocked.asStateFlow()
 
   val playerUpdate = MutableStateFlow<PlayerUpdates>(PlayerUpdates.None)
+  private val _activeCinemaTier = MutableStateFlow<app.marlboroadvance.mpvex.domain.cinema.CinemaTier?>(null)
+  val activeCinemaTier: StateFlow<app.marlboroadvance.mpvex.domain.cinema.CinemaTier?> = _activeCinemaTier.asStateFlow()
+
+  fun applyCinemaTier(
+    tier: app.marlboroadvance.mpvex.domain.cinema.CinemaTier,
+    applyDefaultSpeed: Boolean = false,
+    showToast: Boolean = true,
+  ) {
+    val banner = (host as? PlayerActivity)?.player?.applyCinemaTier(tier, applyDefaultSpeed = applyDefaultSpeed) ?: tier.hudBanner()
+    _activeCinemaTier.value = tier
+    if (showToast) {
+      playerUpdate.value = PlayerUpdates.ShowText(banner)
+    }
+  }
+
+  fun clearCinemaTier() {
+    (host as? PlayerActivity)?.player?.clearCinemaTier()
+    _activeCinemaTier.value = null
+  }
+
+  fun cycleCinemaTier() {
+    val next = (_activeCinemaTier.value ?: app.marlboroadvance.mpvex.domain.cinema.CinemaTier.RAW).next()
+    applyCinemaTier(next, applyDefaultSpeed = false, showToast = true)
+  }
   val isBrightnessSliderShown = MutableStateFlow(false)
   val isVolumeSliderShown = MutableStateFlow(false)
   val volumeSliderTimestamp = MutableStateFlow(0L)
