@@ -22,7 +22,7 @@ class RendererBackendPolicyTest {
   fun `Anime4K avoids unsupported gpu-next OpenGL combination`() {
     val backend = selectRendererBackend(true, false, false, true, false)
 
-    assertEquals(RendererBackend("gpu-next", "opengl", "android"), backend)
+    assertEquals(RendererBackend("gpu", "opengl", "android"), backend)
   }
 
   @Test
