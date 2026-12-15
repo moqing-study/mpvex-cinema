@@ -19,8 +19,8 @@ android {
     applicationId = "com.moqing.mpvex.cinema"
     minSdk = 26
     targetSdk = 36
-    versionCode = 10001
-    versionName = "1.0.0-cinema"
+    versionCode = 10100
+    versionName = "1.1.0-cinema"
 
     vectorDrawables {
       useSupportLibrary = true

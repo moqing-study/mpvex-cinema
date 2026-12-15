@@ -76,16 +76,13 @@ class Anime4KManager(private val context: Context) {
   private fun copyShaderFromAssets(fileName: String): Boolean {
     val destFile = File(shaderDir, fileName)
     
-    // Skip if file already exists and is valid
-    if (destFile.exists() && destFile.length() > 0) {
-      return false
-    }
-
     try {
-      context.assets.open("$SHADER_DIR/$fileName").use { input ->
-        FileOutputStream(destFile).use { output ->
-          input.copyTo(output)
-        }
+      val bytes = context.assets.open("$SHADER_DIR/$fileName").use { it.readBytes() }
+      if (destFile.exists() && destFile.length() == bytes.size.toLong()) {
+        return false
+      }
+      FileOutputStream(destFile).use { output ->
+        output.write(bytes)
       }
       return true
     } catch (e: Exception) {
