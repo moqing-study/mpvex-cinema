@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           unsigned="app/build/outputs/apk/standard/release/app-standard-arm64-v8a-release-unsigned.apk"
-          signed="app/build/outputs/apk/standard/release/mpvEx-Cinema-v1.1.0-arm64-v8a.apk"
+          signed="app/build/outputs/apk/standard/release/mpvEx-Cinema-v1.2.0-arm64-v8a.apk"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign \
             --ks release.keystore \
@@ -56,6 +56,6 @@ jobs:
       - name: Upload signed ARM64 Cinema APK
         uses: actions/upload-artifact@v4
         with:
-          name: mpvEx-Cinema-v1.1.0-arm64-release
-          path: app/build/outputs/apk/standard/release/mpvEx-Cinema-v1.1.0-arm64-v8a.apk
+          name: mpvEx-Cinema-v1.2.0-arm64-release
+          path: app/build/outputs/apk/standard/release/mpvEx-Cinema-v1.2.0-arm64-v8a.apk
           if-no-files-found: error

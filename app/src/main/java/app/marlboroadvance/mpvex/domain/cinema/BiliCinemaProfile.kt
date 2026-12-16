@@ -26,155 +26,155 @@ enum class CinemaTier(
   S1(
     code = "S1",
     shortName = "文字UI",
-    hudDetail = "自适应锐化 · 轻去色带 · 禁光流 · 人声均衡",
-    debandEnabled = true,
+    hudDetail = "轻量自适应锐化 · 零涂抹 · 无弹幕 · 流畅直出",
+    debandEnabled = false,
     debandIterations = 1,
-    debandThreshold = 28,
+    debandThreshold = 24,
     debandRange = 16,
-    debandGrain = 8,
-    scale = "ewa_lanczossharp",
+    debandGrain = 0,
+    scale = "spline36",
     dscale = "mitchell",
-    scaleAntiring = 0.6,
+    scaleAntiring = 0.5,
     sharpen = 0.0,
     enableInterpolation = false,
     tscale = "oversample",
     audioFilter = "lavfi=[dynaudnorm=f=150:g=15:p=0.9]",
     defaultSpeed = 1.25f,
     subUseMargins = true,
-    hideDanmakuByDefault = false,
+    hideDanmakuByDefault = true,
   ),
   S2(
     code = "S2",
     shortName = "实拍口播",
-    hudDetail = "FSRCNNX-16超分 · SSSR锐度锁 · 色度还原 · 人声均衡",
-    debandEnabled = true,
-    debandIterations = 2,
-    debandThreshold = 48,
+    hudDetail = "纯净spline36缩放 · 轻锐化不放大马赛克 · 人声均衡",
+    debandEnabled = false,
+    debandIterations = 1,
+    debandThreshold = 24,
     debandRange = 16,
-    debandGrain = 20,
-    scale = "ewa_lanczossharp",
+    debandGrain = 0,
+    scale = "spline36",
     dscale = "mitchell",
-    scaleAntiring = 0.6,
-    sharpen = 0.0,
+    scaleAntiring = 0.5,
+    sharpen = 0.06,
     enableInterpolation = false,
     tscale = "oversample",
     audioFilter = "lavfi=[dynaudnorm=f=150:g=15:p=0.9]",
     defaultSpeed = 1.25f,
     subUseMargins = true,
-    hideDanmakuByDefault = false,
+    hideDanmakuByDefault = true,
   ),
   S3(
     code = "S3",
     shortName = "实拍大片",
-    hudDetail = "FSRCNNX-16超分 · SSSR锐度锁 · 色度还原 · 120Hz平滑插帧",
-    debandEnabled = true,
+    hudDetail = "单路FSRCNNX-8轻量超分 · 无卡顿 · 原生帧率",
+    debandEnabled = false,
     debandIterations = 1,
-    debandThreshold = 32,
+    debandThreshold = 24,
     debandRange = 16,
-    debandGrain = 12,
-    scale = "ewa_lanczossharp",
+    debandGrain = 0,
+    scale = "spline36",
     dscale = "mitchell",
-    scaleAntiring = 0.6,
-    sharpen = 0.0,
-    enableInterpolation = true,
-    tscale = "sphinx",
-    audioFilter = "",
-    defaultSpeed = 1.0f,
-    subUseMargins = false,
-    hideDanmakuByDefault = false,
-  ),
-  S4(
-    code = "S4",
-    shortName = "2D动画",
-    hudDetail = "ArtCNN去噪超分 · SSSR锐度锁 · 中去色带 · 120Hz平滑插帧",
-    debandEnabled = true,
-    debandIterations = 2,
-    debandThreshold = 48,
-    debandRange = 16,
-    debandGrain = 24,
-    scale = "spline64",
-    dscale = "mitchell",
-    scaleAntiring = 0.6,
-    sharpen = 0.0,
-    enableInterpolation = true,
-    tscale = "sphinx",
-    audioFilter = "",
-    defaultSpeed = 1.0f,
-    subUseMargins = false,
-    hideDanmakuByDefault = false,
-  ),
-  S5(
-    code = "S5",
-    shortName = "3D游戏",
-    hudDetail = "FSRCNNX超分 · SSSR锐度锁 · 色度还原 · 120Hz平滑插帧",
-    debandEnabled = true,
-    debandIterations = 1,
-    debandThreshold = 32,
-    debandRange = 16,
-    debandGrain = 10,
-    scale = "ewa_lanczossharp",
-    dscale = "mitchell",
-    scaleAntiring = 0.6,
-    sharpen = 0.0,
-    enableInterpolation = true,
-    tscale = "sphinx",
-    audioFilter = "",
-    defaultSpeed = 1.0f,
-    subUseMargins = false,
-    hideDanmakuByDefault = false,
-  ),
-  S6(
-    code = "S6",
-    shortName = "高频特效",
-    hudDetail = "SSSR锐度锁 · 中去色带 · 稳定缩放 · 禁光流防撕裂",
-    debandEnabled = true,
-    debandIterations = 2,
-    debandThreshold = 44,
-    debandRange = 16,
-    debandGrain = 18,
-    scale = "spline64",
-    dscale = "mitchell",
-    scaleAntiring = 0.6,
+    scaleAntiring = 0.5,
     sharpen = 0.0,
     enableInterpolation = false,
     tscale = "oversample",
     audioFilter = "",
     defaultSpeed = 1.0f,
     subUseMargins = false,
-    hideDanmakuByDefault = false,
+    hideDanmakuByDefault = true,
+  ),
+  S4(
+    code = "S4",
+    shortName = "2D动画",
+    hudDetail = "轻量Anime4K线条重建 · 轻去色带 · 流畅不卡",
+    debandEnabled = true,
+    debandIterations = 1,
+    debandThreshold = 28,
+    debandRange = 16,
+    debandGrain = 0,
+    scale = "spline36",
+    dscale = "mitchell",
+    scaleAntiring = 0.5,
+    sharpen = 0.0,
+    enableInterpolation = false,
+    tscale = "oversample",
+    audioFilter = "",
+    defaultSpeed = 1.0f,
+    subUseMargins = false,
+    hideDanmakuByDefault = true,
+  ),
+  S5(
+    code = "S5",
+    shortName = "3D游戏",
+    hudDetail = "单路FSRCNNX-8轻量超分 · 流畅直出",
+    debandEnabled = false,
+    debandIterations = 1,
+    debandThreshold = 24,
+    debandRange = 16,
+    debandGrain = 0,
+    scale = "spline36",
+    dscale = "mitchell",
+    scaleAntiring = 0.5,
+    sharpen = 0.0,
+    enableInterpolation = false,
+    tscale = "oversample",
+    audioFilter = "",
+    defaultSpeed = 1.0f,
+    subUseMargins = false,
+    hideDanmakuByDefault = true,
+  ),
+  S6(
+    code = "S6",
+    shortName = "高频特效",
+    hudDetail = "纯净spline36缩放 · 零着色器防撕裂",
+    debandEnabled = false,
+    debandIterations = 1,
+    debandThreshold = 24,
+    debandRange = 16,
+    debandGrain = 0,
+    scale = "spline36",
+    dscale = "mitchell",
+    scaleAntiring = 0.5,
+    sharpen = 0.0,
+    enableInterpolation = false,
+    tscale = "oversample",
+    audioFilter = "",
+    defaultSpeed = 1.0f,
+    subUseMargins = false,
+    hideDanmakuByDefault = true,
   ),
   S7(
     code = "S7",
-    shortName = "低清抢救",
-    hudDetail = "强去色带 · Anime4K修复放大 · SSSR锐度锁 · 人声补强",
+    shortName = "低清优化",
+    hudDetail = "单路FSRCNNX-8轻量放大 · 轻去色带 · 人声均衡",
     debandEnabled = true,
-    debandIterations = 3,
-    debandThreshold = 64,
-    debandRange = 20,
-    debandGrain = 28,
-    scale = "spline64",
+    debandIterations = 1,
+    debandThreshold = 28,
+    debandRange = 16,
+    debandGrain = 0,
+    scale = "spline36",
     dscale = "mitchell",
-    scaleAntiring = 0.6,
+    scaleAntiring = 0.5,
     sharpen = 0.0,
-    enableInterpolation = true,
-    tscale = "sphinx",
+    enableInterpolation = false,
+    tscale = "oversample",
     audioFilter = "lavfi=[dynaudnorm=f=150:g=15:p=0.9]",
     defaultSpeed = 1.0f,
     subUseMargins = false,
-    hideDanmakuByDefault = false,
+    hideDanmakuByDefault = true,
   ),
   S8(
     code = "S8",
     shortName = "音乐沉浸",
-    hudDetail = "音轨无损直通 · FSRCNNX-16超分 · SSSR锐度锁 · 静默弹幕",
-    debandEnabled = true,
+    hudDetail = "音轨无损直通 · 纯净spline36缩放 · 静默弹幕",
+    debandEnabled = false,
     debandIterations = 1,
-    debandThreshold = 32,
+    debandThreshold = 24,
     debandRange = 16,
-    debandGrain = 10,
-    scale = "spline64",
+    debandGrain = 0,
+    scale = "spline36",
     dscale = "mitchell",
-    scaleAntiring = 0.6,
+    scaleAntiring = 0.5,
     sharpen = 0.0,
     enableInterpolation = false,
     tscale = "oversample",
@@ -185,11 +185,11 @@ enum class CinemaTier(
   ),
   RAW(
     code = "原画",
-    shortName = "对比",
-    hudDetail = "已关闭所有增强滤镜与着色器（原画直出）",
+    shortName = "直出",
+    hudDetail = "已关闭所有滤镜与着色器（纯硬解原画直出）",
     debandEnabled = false,
     debandIterations = 1,
-    debandThreshold = 32,
+    debandThreshold = 24,
     debandRange = 16,
     debandGrain = 0,
     scale = "bilinear",
@@ -201,19 +201,18 @@ enum class CinemaTier(
     audioFilter = "",
     defaultSpeed = 1.0f,
     subUseMargins = false,
-    hideDanmakuByDefault = false,
+    hideDanmakuByDefault = true,
   );
 
-  fun badgeLabel(): String = if (this == RAW) "原画对比" else "$code $shortName"
+  fun badgeLabel(): String = if (this == RAW) "原画直出" else "$code $shortName"
 
   fun hudBanner(
     skippedInterpForHighFps: Boolean = false,
     backendTag: String = "",
     shaderCount: Int = 0,
   ): String {
-    val suffix = if (skippedInterpForHighFps) " (原生高帧直出)" else ""
     val meta = if (backendTag.isNotEmpty() && this != RAW) " [$backendTag · ${shaderCount}着色器]" else ""
-    return "${badgeLabel()} · $hudDetail$suffix$meta"
+    return "${badgeLabel()} · $hudDetail$meta"
   }
 
   fun next(): CinemaTier {
@@ -245,10 +244,11 @@ object BiliCinemaProfile {
   }
 
   /**
-   * Pure deterministic shader selection (unit-testable, zero JNI dependency).
-   * - Guards compute shaders (ArtCNN_C4F32_DS / ArtCNN_C4F16_DN) strictly to Vulkan gpu-next
-   *   so OpenGL fallback never hits '#extension in middle of shader' crash.
-   * - Uses FPS-adaptive tiering: 30fps gets full FSRCNNX-16 / ArtCNN-C4F32; 55fps+ gets fast 8ch / C4F16.
+   * Mobile-safe, anti-freeze shader selection (max 1-2 lightweight shaders, zero desktop-class stacks).
+   * - S2 (low/mid-bitrate talking-head): ZERO neural upscalers so compression blocks & news footage never get smeared or exaggerated.
+   * - S1: lightweight adaptive-sharpen only.
+   * - S3/S5/S7: single lightweight FSRCNNX_x2_8-0-4-1 (8ch) only.
+   * - S4: lightweight Anime4K clamp + single x2_M upscale (safe on both OpenGL ES & Vulkan).
    */
   fun selectShaderFiles(
     tier: CinemaTier,
@@ -257,42 +257,15 @@ object BiliCinemaProfile {
   ): List<String> =
     when (tier) {
       CinemaTier.S1 -> listOf("adaptive-sharpen.glsl")
-      CinemaTier.S2, CinemaTier.S3, CinemaTier.S5 ->
-        if (isNativeHighFps) {
-          listOf("FSRCNNX_x2_8-0-4-1.glsl", "KrigBilateral.glsl", "SSimSuperRes.glsl")
-        } else {
-          listOf("FSRCNNX_x2_16-0-4-1.glsl", "KrigBilateral.glsl", "SSimSuperRes.glsl", "SSimDownscaler.glsl")
-        }
+      CinemaTier.S2, CinemaTier.S6, CinemaTier.S8, CinemaTier.RAW -> emptyList()
+      CinemaTier.S3, CinemaTier.S5, CinemaTier.S7 ->
+        if (isNativeHighFps) emptyList() else listOf("FSRCNNX_x2_8-0-4-1.glsl")
       CinemaTier.S4 ->
-        if (isVulkanGpuNext) {
-          if (isNativeHighFps) {
-            listOf("Anime4K_Clamp_Highlights.glsl", "ArtCNN_C4F16_DN.glsl", "SSimSuperRes.glsl")
-          } else {
-            listOf("Anime4K_Clamp_Highlights.glsl", "ArtCNN_C4F32_DS.glsl", "KrigBilateral.glsl", "SSimSuperRes.glsl")
-          }
-        } else {
-          listOf(
-            "Anime4K_Clamp_Highlights.glsl",
-            "Anime4K_Upscale_Denoise_CNN_x2_M.glsl",
-            "KrigBilateral.glsl",
-            "SSimSuperRes.glsl",
-          )
-        }
-      CinemaTier.S6 -> listOf("SSimSuperRes.glsl", "SSimDownscaler.glsl")
-      CinemaTier.S7 ->
-        listOf(
-          "Anime4K_Clamp_Highlights.glsl",
-          "Anime4K_Restore_CNN_M.glsl",
-          "Anime4K_Upscale_CNN_x2_M.glsl",
-          "SSimSuperRes.glsl",
-        )
-      CinemaTier.S8 ->
         if (isNativeHighFps) {
-          listOf("FSRCNNX_x2_8-0-4-1.glsl", "KrigBilateral.glsl", "SSimSuperRes.glsl")
+          emptyList()
         } else {
-          listOf("FSRCNNX_x2_16-0-4-1.glsl", "KrigBilateral.glsl", "SSimSuperRes.glsl")
+          listOf("Anime4K_Clamp_Highlights.glsl", "Anime4K_Upscale_CNN_x2_M.glsl")
         }
-      CinemaTier.RAW -> emptyList()
     }
 
   fun applyToMpv(
@@ -321,7 +294,7 @@ object BiliCinemaProfile {
     runCatching { MPVLib.setPropertyString("scale", tier.scale) }
     runCatching { MPVLib.setPropertyString("dscale", tier.dscale) }
     runCatching { MPVLib.setPropertyDouble("scale-antiring", tier.scaleAntiring) }
-    runCatching { MPVLib.setPropertyBoolean("correct-downscaling", tier != CinemaTier.RAW) }
+    runCatching { MPVLib.setPropertyBoolean("correct-downscaling", false) }
     runCatching { MPVLib.setPropertyBoolean("linear-downscaling", false) }
     runCatching { MPVLib.setPropertyDouble("sharpen", tier.sharpen) }
 
@@ -335,17 +308,13 @@ object BiliCinemaProfile {
       }
     }
 
-    val actualInterp = tier.enableInterpolation && !isNativeHighFps
+    // Always use audio sync & no interpolation on mobile to eliminate GPU frame-queue freezes
     runCatching {
-      MPVLib.setPropertyString("video-sync", if (tier == CinemaTier.RAW) "audio" else "display-resample")
-      MPVLib.setPropertyBoolean("interpolation", actualInterp)
-      if (actualInterp) {
-        MPVLib.setPropertyDouble("interpolation-threshold", -1.0)
-        MPVLib.setPropertyString("tscale", tier.tscale)
-        MPVLib.setPropertyDouble("tscale-clamp", 0.0)
-      }
+      MPVLib.setPropertyString("video-sync", "audio")
+      MPVLib.setPropertyBoolean("interpolation", false)
     }
 
+    // Hide subtitles/danmaku by default (user can still manually toggle soft subtitles anytime)
     runCatching {
       MPVLib.setPropertyBoolean("sub-use-margins", tier.subUseMargins)
       MPVLib.setPropertyBoolean("sub-ass-force-margins", false)
@@ -364,7 +333,7 @@ object BiliCinemaProfile {
       else -> "GPU"
     }
     return shaderChain to tier.hudBanner(
-      skippedInterpForHighFps = tier.enableInterpolation && isNativeHighFps,
+      skippedInterpForHighFps = false,
       backendTag = backendTag,
       shaderCount = resolvedShaders.size,
     )

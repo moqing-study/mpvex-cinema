@@ -8,11 +8,11 @@ import app.marlboroadvance.mpvex.ui.player.Decoder
 class DecoderPreferences(
   preferenceStore: PreferenceStore,
 ) {
-  val profile = preferenceStore.getString("mpv_profile", "high-quality")
+  val profile = preferenceStore.getString("mpv_profile", "fast")
   val decoderPriority =
     preferenceStore.getObject(
       key = "decoder_priority",
-      defaultValue = listOf(Decoder.HW, Decoder.HWPlus, Decoder.SW),
+      defaultValue = listOf(Decoder.HWPlus, Decoder.HW, Decoder.SW),
       serializer = { order -> order.joinToString(",") { it.name } },
       deserializer = { stored ->
         val parsed = stored.split(",").mapNotNull { name -> Decoder.entries.firstOrNull { it.name == name.trim() } }
@@ -20,7 +20,7 @@ class DecoderPreferences(
       },
     )
   val gpuNext = preferenceStore.getBoolean("gpu_next", true)
-  val useVulkan = preferenceStore.getBoolean("use_vulkan", true)
+  val useVulkan = preferenceStore.getBoolean("use_vulkan", false)
   val boostSdrToHdr = preferenceStore.getBoolean("boost_sdr_to_hdr", false)
   val useYUV420P = preferenceStore.getBoolean("use_yuv420p", false)
 
